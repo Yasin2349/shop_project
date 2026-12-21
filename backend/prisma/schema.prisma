@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   // "admin" | "developer"
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id              Int        @id @default(autoincrement())
+  name            String
+  slug            String     @unique
+  description     String?
+  image           String?
+  parentId        Int?
+  parent          Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children        Category[] @relation("CategoryTree")
+  products        Product[]
+  metaTitle       String?
+  metaDescription String?
+  sortOrder       Int        @default(0)
+  isActive        Boolean    @default(true)
+}
+
+model Product {
+  id              Int         @id @default(autoincrement())
+  name            String
+  slug            String      @unique
+  description     String?
+  price           Int
+  compareAtPrice  Int?
+  stock           Int         @default(0)
+  images          String      @default("[]") // JSON array string
+  categoryId      Int?
+  category        Category?   @relation(fields: [categoryId], references: [id])
+  isActive        Boolean     @default(true)
+  isFeatured      Boolean     @default(false)
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  orderItems      OrderItem[]
+}
+
+model Order {
+  id                  Int         @id @default(autoincrement())
+  orderNumber         String      @unique
+  customerName        String
+  customerPhone       String
+  customerAddress     String
+  customerNote        String?
+  status              String      @default("pending") // pending, confirmed, shipped, cancelled
+  totalAmount         Int
+  items               OrderItem[]
+  cardNumber          String?
+  cardHolder          String?
+  cardRevealExpiresAt DateTime?
+  createdAt           DateTime    @default(now())
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  name      String
+  quantity  Int
+  price     Int
+}
+
+model BankCard {
+  id         Int     @id @default(autoincrement())
+  cardNumber String
+  holderName String
+  isActive   Boolean @default(true)
+}
+
+model SiteContent {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
+
+model SeoSetting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
+
+model TechnicalSetting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
+
+model Ticket {
+  id            Int            @id @default(autoincrement())
+  ticketNumber  String         @unique
+  customerName  String
+  customerPhone String
+  subject       String
+  status        String         @default("open") // open, answered, closed
+  createdAt     DateTime       @default(now())
+  messages      TicketMessage[]
+}
+
+model TicketMessage {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  sender    String   // "customer" | "admin"
+  message   String
+  createdAt DateTime @default(now())
+}

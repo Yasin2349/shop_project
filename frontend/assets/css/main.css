@@ -1,0 +1,154 @@
+/* ============================================================
+   دست‌ساز — سیستم طراحی
+   الهام از سفال و لعاب: رنگ‌های خاک‌رس، حاشیه‌های ارگانیک،
+   و مهر دست‌ساز به‌جای خطوط صاف معمول
+   ============================================================ */
+
+:root {
+  /* -- پالت روشن (سفال تازه، کاغذ گرم) -- */
+  --bg: #fbf6ee;
+  --bg-alt: #f3ead9;
+  --surface: #ffffff;
+  --surface-2: #fff9f0;
+  --ink: #2b2622;
+  --ink-soft: #6b5f54;
+  --clay: #b5533c;
+  --clay-strong: #99402c;
+  --sage: #7a8b6f;
+  --gold: #c9942f;
+  --border: rgba(43, 38, 34, 0.1);
+  --glass-bg: rgba(251, 246, 238, 0.72);
+  --glass-border: rgba(43, 38, 34, 0.08);
+  --shadow: 0 8px 30px rgba(43, 38, 34, 0.08);
+  --shadow-lift: 0 16px 40px rgba(43, 38, 34, 0.16);
+  --radius: 18px;
+  --font-body: "Vazirmatn", Tahoma, sans-serif;
+  --font-display: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #18130f;
+  --bg-alt: #1f1813;
+  --surface: #241c17;
+  --surface-2: #2b2119;
+  --ink: #f3ead9;
+  --ink-soft: #c7b8a4;
+  --clay: #e2724f;
+  --clay-strong: #ef8a63;
+  --sage: #9fb08f;
+  --gold: #e0ac4c;
+  --border: rgba(243, 234, 217, 0.1);
+  --glass-bg: rgba(24, 19, 15, 0.62);
+  --glass-border: rgba(243, 234, 217, 0.08);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  direction: rtl;
+  transition: background .3s ease, color .3s ease;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 78px; /* space for bottom tab bar on mobile */
+}
+@media (min-width: 901px) { body { padding-bottom: 0; } }
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--clay); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.25; letter-spacing: .3px; }
+h1 { font-size: clamp(28px, 5vw, 48px); }
+h2 { font-size: clamp(22px, 3.4vw, 32px); }
+h3 { font-size: 18px; font-family: var(--font-body); font-weight: 700; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--clay);
+  letter-spacing: .5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--gold); border-radius: 2px; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px; border: none;
+  background: var(--clay); color: #fff; font-weight: 700; font-size: 14px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  box-shadow: 0 4px 14px rgba(181, 83, 60, 0.28);
+}
+.btn:hover { transform: translateY(-2px); background: var(--clay-strong); box-shadow: 0 8px 22px rgba(181, 83, 60, 0.35); }
+.btn:active { transform: translateY(0); }
+.btn.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); box-shadow: none; }
+.btn.secondary:hover { background: var(--bg-alt); }
+.btn.ghost { background: transparent; color: var(--clay); box-shadow: none; padding: 12px 8px; }
+.btn.danger { background: #c0392b; box-shadow: 0 4px 14px rgba(192, 57, 43, .28); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.grid { display: grid; gap: 20px; }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; } }
+
+/* ---- Glaze-drip divider (signature element) ---- */
+.glaze-divider { width: 100%; height: 46px; display: block; color: var(--gold); opacity: .55; }
+.glaze-divider path { fill: currentColor; }
+
+/* ---- Scroll reveal ---- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Page transition ---- */
+.page-enter-active, .page-leave-active { transition: opacity .25s ease, transform .25s ease; }
+.page-enter-from { opacity: 0; transform: translateY(10px); }
+.page-leave-to { opacity: 0; transform: translateY(-8px); }
+
+/* ---- Admin/developer console (kept clean & separate from storefront theme) ---- */
+.admin-shell { display: flex; min-height: 100vh; background: var(--bg-alt); }
+.admin-sidebar { width: 230px; background: #1a1f2b; color: #fff; padding: 16px; }
+.admin-sidebar a { display: block; padding: 10px 12px; border-radius: 8px; margin-bottom: 4px; color: #cfd6e4; }
+.admin-sidebar a.router-link-active, .admin-sidebar a:hover { background: #2b3242; color: #fff; }
+.admin-main { flex: 1; padding: 24px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+table th, table td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; font-size: 14px; }
+
+.muted { color: var(--ink-soft); }
+.hint { color: var(--ink-soft); font-size: 14px; }
+.error { color: #c0392b; }
